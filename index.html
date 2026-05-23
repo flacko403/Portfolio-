@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akporobaro Eyesare — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d;
+    --ink-2: #4a4845;
+    --ink-3: #9a9693;
+    --paper: #f7f4ef;
+    --paper-2: #ede9e2;
+    --paper-3: #e0dbd2;
+    --accent: #2a52be;
+    --accent-light: #e8edfb;
+    --gold: #b5860d;
+    --gold-light: #fdf3d8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.7; font-size: 16px; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--paper); border-bottom: 1px solid var(--paper-3); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .nav-name { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--ink); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 13px; color: var(--ink-2); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 6rem 3rem 4rem; max-width: 900px; margin: 0 auto; }
+  .hero-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+  .hero-eyebrow::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--accent); }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-bio { font-size: 17px; color: var(--ink-2); max-width: 560px; line-height: 1.75; margin-bottom: 2.5rem; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 3rem; }
+  .tag { font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: 2px; background: var(--paper-2); color: var(--ink-2); border: 1px solid var(--paper-3); }
+  .tag.accent { background: var(--accent-light); color: var(--accent); border-color: #c5d3f5; }
+  .hero-contact { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .hero-contact a { font-size: 14px; color: var(--ink-2); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  section { border-top: 1px solid var(--paper-3); }
+  .section-inner { max-width: 900px; margin: 0 auto; padding: 5rem 3rem; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 3rem; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--paper-3); }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 2.2rem; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 1.5rem; line-height: 1.2; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--paper-3); border: 1px solid var(--paper-3); }
+  .skill-block { background: var(--paper); padding: 1.5rem; }
+  .skill-block h3 { font-size: 13px; font-weight: 500; color: var(--accent); margin-bottom: 0.75rem; }
+  .skill-block ul { list-style: none; }
+  .skill-block ul li { font-size: 14px; color: var(--ink-2); padding: 3px 0; }
+  .skill-block ul li::before { content: '— '; color: var(--ink-3); }
+  .exp-item { padding: 2rem 0; border-bottom: 1px solid var(--paper-2); display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-period { font-size: 12px; color: var(--ink-3); margin-bottom: 6px; }
+  .exp-company { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .exp-location { font-size: 12px; color: var(--ink-3); }
+  .exp-content h3 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 0.75rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { font-size: 14px; color: var(--ink-2); line-height: 1.65; padding: 4px 0 4px 18px; position: relative; margin-bottom: 4px; }
+  .exp-bullets li::before { content: '·'; position: absolute; left: 4px; color: var(--accent); font-size: 20px; line-height: 1.2; }
+  .certs-list { display: flex; flex-direction: column; gap: 12px; }
+  .cert-item { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; background: var(--paper-2); border: 1px solid var(--paper-3); gap: 1rem; flex-wrap: wrap; }
+  .cert-left { display: flex; align-items: center; gap: 14px; }
+  .cert-icon { width: 36px; height: 36px; border-radius: 2px; background: var(--accent-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cert-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .cert-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .cert-by { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .badge { font-size: 11px; padding: 4px 10px; border-radius: 2px; background: var(--gold-light); color: var(--gold); font-weight: 500; }
+  .badge.done { background: var(--accent-light); color: var(--accent); }
+  .building-box { background: var(--paper-2); border: 1px dashed var(--paper-3); padding: 2rem; margin-top: 2rem; }
+  .building-box p { font-size: 14px; color: var(--ink-2); line-height: 1.7; margin-bottom: 1.25rem; }
+  .goals { display: flex; flex-wrap: wrap; gap: 8px; }
+  .goal { font-size: 12px; font-weight: 500; padding: 5px 14px; background: var(--accent-light); color: var(--accent); border: 1px solid #c5d3f5; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--paper-3); border: 1px solid var(--paper-3); }
+  .contact-block { background: var(--paper); padding: 1.75rem; }
+  .c-label { font-size: 11px; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .c-value { font-size: 15px; color: var(--ink); }
+  .c-value a { color: var(--accent); text-decoration: none; }
+  footer { border-top: 1px solid var(--paper-3); padding: 2rem 3rem; max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  footer p { font-size: 12px; color: var(--ink-3); }
+  @media (max-width: 640px) {
+    .hero { padding: 5rem 1.25rem 3rem; }
+    .section-inner { padding: 3.5rem 1.25rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <span class="nav-name">Akporobaro Eyesare</span>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+<main>
+  <div class="hero">
+    <p class="hero-eyebrow">Available for remote &amp; on-site roles</p>
+    <h1>IT Support &amp;<br><em>People-First</em><br>Professional.</h1>
+    <p class="hero-bio">Computer Science graduate based in Lagos, Nigeria. I solve technical problems, support users, and communicate clearly whether that is maintaining systems, training people, or being the first person someone calls when something goes wrong.</p>
+    <div class="hero-tags">
+      <span class="tag accent">IT Support</span>
+      <span class="tag accent">Customer Support</span>
+      <span class="tag accent">Technical Training</span>
+      <span class="tag">Microsoft 365</span>
+      <span class="tag">Cybersecurity</span>
+      <span class="tag">Cloud Fundamentals</span>
+      <span class="tag">Remote Work</span>
+    </div>
+    <div class="hero-contact">
+      <a href="mailto:akporobaro.eyesare@gmail.com"><span class="dot"></span> akporobaro.eyesare@gmail.com</a>
+      <a href="tel:+2348104921793"><span class="dot"></span> +234 810 492 1793</a>
+      <a><span class="dot"></span> Lagos, Nigeria</a>
+    </div>
+  </div>
+  <section id="experience">
+    <div class="section-inner">
+      <p class="section-label">Experience</p>
+      <h2 class="section-title">Where I've worked</h2>
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">Aug 2024 – Aug 2025</p>
+          <p class="exp-company">Command Day Secondary School</p>
+          <p class="exp-location">Ijebu Ode, Nigeria · NYSC</p>
+        </div>
+        <div class="exp-content">
+          <h3>IT Instructor &amp; Computer Studies Teacher</h3>
+          <ul class="exp-bullets">
+            <li>Delivered IT instruction to 80+ students, achieving a 90% pass rate through structured lessons and performance tracking.</li>
+            <li>Served as the primary contact for student and parent concerns, resolving issues calmly and following through every time.</li>
+            <li>Maintained computer lab infrastructure, reducing system interruptions by 20% through proactive maintenance.</li>
+            <li>Produced written reports, lesson guides, and progress documentation across the full academic year.</li>
+            <li>Communicated technical concepts clearly to non-technical audiences including parents and school leadership.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">May 2021 – Nov 2021</p>
+          <p class="exp-company">Petroleum Training Institute</p>
+          <p class="exp-location">Warri, Nigeria</p>
+        </div>
+        <div class="exp-content">
+          <h3>Computer Science Intern</h3>
+          <ul class="exp-bullets">
+            <li>Resolved 15 to 20 IT issues weekly across hardware, software, and connectivity.</li>
+            <li>Guided staff and students through technical challenges in plain, accessible language.</li>
+            <li>Maintained accurate logs of support requests and contributed to a team knowledge base.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">Feb 2019 – Aug 2019</p>
+          <p class="exp-company">NIIT</p>
+          <p class="exp-location">Asaba, Nigeria</p>
+        </div>
+        <div class="exp-content">
+          <h3>Java Programming Trainee</h3>
+          <ul class="exp-bullets">
+            <li>Completed a six-month Java programming course covering OOP, debugging, and team project work.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="skills">
+    <div class="section-inner">
+      <p class="section-label">Skills</p>
+      <h2 class="section-title">What I bring</h2>
+      <div class="skills-grid">
+        <div class="skill-block"><h3>IT &amp; Systems</h3><ul><li>Hardware troubleshooting</li><li>System setup &amp; maintenance</li><li>Incident resolution</li><li>Basic networking</li></ul></div>
+        <div class="skill-block"><h3>Productivity Tools</h3><ul><li>Microsoft 365 suite</li><li>Excel pivot tables &amp; formulas</li><li>Google Workspace</li><li>Documentation &amp; reporting</li></ul></div>
+        <div class="skill-block"><h3>Cloud &amp; Security</h3><ul><li>AWS fundamentals</li><li>Azure fundamentals</li><li>Cybersecurity principles</li><li>Data privacy awareness</li></ul></div>
+        <div class="skill-block"><h3>Communication</h3><ul><li>Written &amp; verbal</li><li>User-facing support</li><li>Report writing</li><li>Stakeholder engagement</li></ul></div>
+        <div class="skill-block"><h3>Professional</h3><ul><li>Remote &amp; independent work</li><li>Attention to detail</li><li>Fast learner</li><li>Team collaboration</li></ul></div>
+        <div class="skill-block"><h3>Programming</h3><ul><li>Java</li><li>OOP fundamentals</li><li>Debugging</li><li>Structured development</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-inner">
+      <p class="section-label">Education &amp; Certifications</p>
+      <h2 class="section-title">Credentials</h2>
+      <div class="certs-list">
+        <div class="cert-item">
+          <div class="cert-left">
+            <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg></div>
+            <div><p class="cert-name">B.Sc. Computer Science</p><p class="cert-by">Federal University of Petroleum Resources · Graduated 2024</p></div>
+          </div>
+          <span class="badge done">Completed</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-left">
+            <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><p class="cert-name">Basics of Cybersecurity</p><p class="cert-by">Cisco Academy</p></div>
+          </div>
+          <span class="badge done">Completed</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-left">
+            <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><p class="cert-name">Google Cybersecurity Professional Certificate</p><p class="cert-by">Google · Coursera</p></div>
+          </div>
+          <span class="badge">In progress</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-left">
+            <div class="cert-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+            <div><p class="cert-name">Microsoft Excel for Beginners</p><p class="cert-by">Coursera</p></div>
+          </div>
+          <span class="badge done">Completed</span>
+        </div>
+      </div>
+      <div class="building-box">
+        <p><strong style="color: var(--ink);">Currently building toward</strong> — Actively completing certifications and gaining hands-on experience. Next targets below.</p>
+        <div class="goals">
+          <span class="goal">Google Cybersecurity cert</span>
+          <span class="goal">AWS Cloud Practitioner</span>
+          <span class="goal">IT support lab work</span>
+          <span class="goal">Remote work portfolio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">Let's talk</h2>
+      <div class="contact-grid">
+        <div class="contact-block"><p class="c-label">Email</p><p class="c-value"><a href="mailto:akporobaro.eyesare@gmail.com">akporobaro.eyesare@gmail.com</a></p></div>
+        <div class="contact-block"><p class="c-label">Phone</p><p class="c-value">+234 810 492 1793</p></div>
+        <div class="contact-block"><p class="c-label">Location</p><p class="c-value">Lagos, Nigeria</p></div>
+        <div class="contact-block"><p class="c-label">Availability</p><p class="c-value">Open to remote and on-site roles. Available immediately.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Akporobaro Eyesare · Lagos, Nigeria · 2026</p>
+  <p>Built to be shared.</p>
+</footer>
+</body>
+</html>
